@@ -42,7 +42,7 @@ const PlatformOverview = () => {
     const fetchOverview = async () => {
       try {
         setLoading(true);
-        const response = await fetch('http://localhost:5000/api/admin/overview', {
+        const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/admin/overview`, {
           headers: {
             'Authorization': `Bearer ${token}`
           }

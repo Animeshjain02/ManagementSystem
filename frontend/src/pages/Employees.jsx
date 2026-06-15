@@ -631,7 +631,7 @@ const Employees = () => {
       }
     } else if (editId) {
       if (!showFormPanel || formMode !== 'edit' || selectedEmployeeId !== editId) {
-        fetch(`http://localhost:5000/api/v1/employees/${editId}`, {
+        fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/v1/employees/${editId}`, {
           headers: {
             'Authorization': `Bearer ${token}`
           }
