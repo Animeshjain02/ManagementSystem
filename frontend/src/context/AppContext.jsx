@@ -597,8 +597,8 @@ export const AppProvider = ({ children }) => {
     setCurrentUser(null);
     setToken('');
 
-    // Hard redirect to login — ensures full state reset and no stale role/context
-    window.location.href = '/login';
+    // Hard redirect to root — ensures full state reset and no stale role/context. The AuthGuard will then redirect to /login client-side.
+    window.location.href = '/';
   };
 
   const fetchEmployees = async () => {
